@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Concessionária</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            padding: 40px;
+        }
+
+        h1{
+            color: #1e293b;
+            margin-bottom: 30px;
+        }
+
+        .container{
+            display: flex;
+            gap: 30px;
+        }
+
+        .formulario{
+            width: 30%;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .formulario h2{
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background-color: #1d4ed8;
+        }
+
+        .btn-excluir{
+    margin-top: 15px;
+    background-color: #dc2626;
+        }
+
+        .btn-excluir:hover{
+    background-color: #b91c1c;
+        }
+
+        .lista{
+            width: 70%;
+        }
+
+        .card{
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+
+        .card h2{
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .info{
+            color: #475569;
+            margin-bottom: 5px;
+        }
+
+        .preco{
+            margin-top: 10px;
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .titulo-lista{
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>🚗 Sistema da Concessionária</h1>
+
+<div class="container">
+
+    <div class="formulario">
+
+        <h2>Cadastrar Veículo</h2>
+
+        <form action="/salvar" method="post">
+
+            <input type="text" name="modelo" placeholder="Modelo" required>
+
+            <input type="text" name="marca" placeholder="Marca" required>
+
+            <input type="number" name="ano" placeholder="Ano" required>
+
+            <input type="text" name="cor" placeholder="Cor" required>
+
+            <input type="number" step="0.01" name="preco" placeholder="Preço" required>
+
+            <input type="number" step="0.01" name="quilometragem" placeholder="Quilometragem">
+
+            <input type="text" name="status" placeholder="Status">
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="lista">
+
+        <form action="/" method="get" style="margin-bottom: 20px;">
+
+    <input type="text" name="marca" placeholder="Buscar por marca">
+
+    <button type="submit">
+        Filtrar
+    </button>
+
+</form>
+
+        <h2 class="titulo-lista">Veículos Cadastrados</h2>
+
+        <div class="card" th:each="veiculo : ${veiculos}">
+
+            <h2 th:text="${veiculo.modelo}"></h2>
+
+            <p class="info">
+                Marca:
+                <span th:text="${veiculo.marca}"></span>
+            </p>
+
+            <p class="info">
+                Ano:
+                <span th:text="${veiculo.ano}"></span>
+            </p>
+
+            <p class="info">
+                Cor:
+                <span th:text="${veiculo.cor}"></span>
+            </p>
+
+            <p class="preco">
+                R$ <span th:text="${veiculo.preco}"></span>
+            </p>
+
+            <p class="info">
+              Quilometragem:
+             <span th:text="${veiculo.quilometragem}"></span> km
+            </p>
+            
+            <p class="info">
+             Status:
+             <span th:text="${veiculo.status}"></span>
+            </p>
+
+            <a th:href="@{/editar/{id}(id=${veiculo.id})}">
+    <button>
+        Editar
+    </button>
+</a>
+
+            <a th:href="@{/deletar/{id}(id=${veiculo.id})}">
+    <button class="btn-excluir">
+        Excluir
+    </button>
+</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editar Veículo</title>
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f1f5f9;
+            padding: 40px;
+        }
+
+        .formulario{
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="formulario">
+
+    <h1>Editar Veículo</h1>
+
+    <form action="/atualizar" method="post">
+
+        <input type="hidden" name="id" th:value="${veiculo.id}">
+
+        <input type="text" name="modelo" th:value="${veiculo.modelo}">
+
+        <input type="text" name="marca" th:value="${veiculo.marca}">
+
+        <input type="number" name="ano" th:value="${veiculo.ano}">
+
+        <input type="text" name="cor" th:value="${veiculo.cor}">
+
+        <input type="number" step="0.01" name="preco" th:value="${veiculo.preco}">
+
+        <input type="number" step="0.01" name="quilometragem" th:value="${veiculo.quilometragem}">
+
+        <input type="text" name="status" th:value="${veiculo.status}">
+
+        <button type="submit">
+            Atualizar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
